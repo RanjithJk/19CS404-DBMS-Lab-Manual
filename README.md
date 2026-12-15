@@ -1,252 +1,182 @@
-# Experiment 2: DDL Commands
+# Experiment 3: DML Commands
 
 ## AIM
-To study and implement DDL commands and different types of constraints.
+To study and implement DML (Data Manipulation Language) commands.
 
 ## THEORY
 
-### 1. CREATE
-Used to create a new relation (table).
-
+### 1. INSERT INTO
+Used to add records into a relation.
+These are three type of INSERT INTO queries which are as
+A)Inserting a single record
+**Syntax (Single Row):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES (value_1, value_2, ...);
+```
+**Syntax (Multiple Rows):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES
+(value_1, value_2, ...),
+(value_3, value_4, ...);
+```
+**Syntax (Insert from another table):**
+```sql
+INSERT INTO table_name SELECT * FROM other_table WHERE condition;
+```
+### 2. UPDATE
+Used to modify records in a relation.
+Syntax:
+```sql
+UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;
+```
+### 3. DELETE
+Used to delete records from a relation.
+**Syntax (All rows):**
+```sql
+DELETE FROM table_name;
+```
+**Syntax (Specific condition):**
+```sql
+DELETE FROM table_name WHERE condition;
+```
+### 4. SELECT
+Used to retrieve records from a table.
 **Syntax:**
 ```sql
-CREATE TABLE (
-  field_1 data_type(size),
-  field_2 data_type(size),
-  ...
+SELECT column1, column2 FROM table_name WHERE condition;
+```
+## Commom table 
+```
+CREATE TABLE Student (
+    student_id NUMBER,
+    student_name VARCHAR2(30),
+    department VARCHAR2(20),
+    marks NUMBER
 );
 ```
-### 2. ALTER
-Used to add, modify, drop, or rename fields in an existing relation.
-(a) ADD
-```sql
-ALTER TABLE std ADD (Address CHAR(10));
-```
-(b) MODIFY
-```sql
-ALTER TABLE relation_name MODIFY (field_1 new_data_type(size));
-```
-(c) DROP
-```sql
-ALTER TABLE relation_name DROP COLUMN field_name;
-```
-(d) RENAME
-```sql
-ALTER TABLE relation_name RENAME COLUMN old_field_name TO new_field_name;
-```
-### 3. DROP TABLE
-Used to permanently delete the structure and data of a table.
-```sql
-DROP TABLE relation_name;
-```
-### 4. RENAME
-Used to rename an existing database object.
-```sql
-RENAME TABLE old_relation_name TO new_relation_name;
-```
-### CONSTRAINTS
-Constraints are used to specify rules for the data in a table. If there is any violation between the constraint and the data action, the action is aborted by the constraint. It can be specified when the table is created (using CREATE TABLE) or after it is created (using ALTER TABLE).
-### 1. NOT NULL
-When a column is defined as NOT NULL, it becomes mandatory to enter a value in that column.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) NOT NULL
-);
-```
-### 2. UNIQUE
-Ensures that values in a column are unique.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) UNIQUE
-);
-```
-### 3. CHECK
-Specifies a condition that each row must satisfy.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) CHECK (logical_expression)
-);
-```
-### 4. PRIMARY KEY
-Used to uniquely identify each record in a table.
-Properties:
-Must contain unique values.
-Cannot be null.
-Should contain minimal fields.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) PRIMARY KEY
-);
-```
-### 5. FOREIGN KEY
-Used to reference the primary key of another table.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size),
-  FOREIGN KEY (column_name) REFERENCES other_table(column)
-);
-```
-### 6. DEFAULT
-Used to insert a default value into a column if no value is specified.
-
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  col_name1 data_type,
-  col_name2 data_type,
-  col_name3 data_type DEFAULT 'default_value'
-);
-```
+## Output:
+<img width="977" height="358" alt="image" src="https://github.com/user-attachments/assets/f1c3b018-b25d-43e7-aa49-ec4a26c44d80" />
 
 **Question 1**
 ```
-CREATE TABLE STUDENT (
-    STUDENT_ID NUMBER(5),
-    NAME VARCHAR2(30),
-    DEPARTMENT VARCHAR2(20),
-    MARKS NUMBER(3)
-);
+INSERT INTO Student (student_id, student_name, department, marks)
+VALUES (101, 'Ravi', 'CSE', 85);
 
-DESC STUDENT;
+COMMIT;
 ```
+
 **Output:**
-<img width="973" height="227" alt="image" src="https://github.com/user-attachments/assets/8d5b7209-957a-4a61-8e18-18f8e358f009" />
+
+<img width="1078" height="366" alt="image" src="https://github.com/user-attachments/assets/9e500895-7dc9-4291-97a1-8ace5a453dd1" />
 
 **Question 2**
+---
 ```
-ALTER TABLE STUDENT
-ADD (ADDRESS VARCHAR2(30));
+INSERT ALL
+    INTO Student VALUES (102, 'Priya', 'ECE', 78)
+    INTO Student VALUES (103, 'Arun', 'CSE', 92)
+    INTO Student VALUES (104, 'Meena', 'IT', 88)
+SELECT * FROM dual;
 
-DESC STUDENT;
+COMMIT;
 ```
 
 **Output:**
-<img width="957" height="371" alt="image" src="https://github.com/user-attachments/assets/23e6c2ea-4042-4e9b-9c93-a1cad3c67831" />
+<img width="955" height="387" alt="image" src="https://github.com/user-attachments/assets/606b90fd-2e81-48ef-8f6e-67846fe5b7b7" />
+
 
 **Question 3**
 ```
-ALTER TABLE STUDENT
-MODIFY (NAME VARCHAR2(50));
-
-DESC STUDENT;
+SELECT * FROM Student;
 ```
+
 **Output:**
-<img width="987" height="235" alt="image" src="https://github.com/user-attachments/assets/46a5c57b-eae2-4685-abb0-04524f764cb2" />
+
+<img width="1135" height="417" alt="image" src="https://github.com/user-attachments/assets/ce96048d-0242-4403-9ae0-5294657559c4" />
 
 **Question 4**
 ```
-ALTER TABLE STUDENT
-DROP COLUMN ADDRESS;
-
-DESC STUDENT;
+SELECT * FROM Student
+WHERE department = 'CSE';
 ```
 
 **Output:**
-<img width="990" height="378" alt="image" src="https://github.com/user-attachments/assets/94e8a159-1a2c-47fc-8466-254e167c6e22" />
+<img width="1102" height="433" alt="image" src="https://github.com/user-attachments/assets/0ad7ac2a-7aed-47a1-951c-e8808504419a" />
 
 **Question 5**
 ```
-ALTER TABLE STUDENT
-RENAME COLUMN NAME TO STUDENT_NAME;
+UPDATE Student
+SET marks = 90
+WHERE student_id = 101;
 
-DESC STUDENT;
+COMMIT;
 ```
 
 **Output:**
-<img width="960" height="205" alt="image" src="https://github.com/user-attachments/assets/d7403efd-37a1-4f69-8a4a-c464e346fb47" />
+<img width="1043" height="381" alt="image" src="https://github.com/user-attachments/assets/dc6986a8-08b9-43db-8ee2-b74fa1086b71" />
+
 
 **Question 6**
 ```
-CREATE TABLE EMPLOYEE (
-    EMP_ID NUMBER(5) PRIMARY KEY,
-    EMP_NAME VARCHAR2(30) NOT NULL,
-    SALARY NUMBER(8,2)
-);
+UPDATE Student
+SET department = 'CSE'
+WHERE student_id = 102;
 
-DESC EMPLOYEE;
+COMMIT;
 ```
 
 **Output:**
-<img width="972" height="377" alt="image" src="https://github.com/user-attachments/assets/15ed40b5-588f-4fc6-b743-93e768f73d2d" />
+<img width="926" height="381" alt="image" src="https://github.com/user-attachments/assets/831b7c0d-008b-466d-8014-97714e625208" />
 
 **Question 7**
 ```
-CREATE TABLE COURSE (
-    COURSE_ID NUMBER(5) PRIMARY KEY,
-    COURSE_NAME VARCHAR2(30) UNIQUE,
-    DURATION NUMBER(2) CHECK (DURATION > 0)
-);
+DELETE FROM Student
+WHERE student_id = 104;
 
-DESC COURSE;
-INSERT INTO COURSE VALUES (101, 'Python', 6);
-INSERT INTO COURSE VALUES (102, 'Java', 4);
-
-SELECT * FROM COURSE;
+COMMIT;
 ```
 
 **Output:**
-<img width="992" height="352" alt="image" src="https://github.com/user-attachments/assets/e5c950e4-7582-4f7c-863c-ffcad34c88ac" />
+<img width="922" height="392" alt="image" src="https://github.com/user-attachments/assets/63634972-87c2-4432-a47a-8dcf6013e9b3" />
 
 
 **Question 8**
 ```
-CREATE TABLE DEPARTMENT (
-    DEPT_ID NUMBER(3) PRIMARY KEY,
-    DEPT_NAME VARCHAR2(30)
-);
-
-CREATE TABLE STUDENT_DEPT (
-    STUDENT_ID NUMBER(5) PRIMARY KEY,
-    STUDENT_NAME VARCHAR2(30),
-    DEPT_ID NUMBER(3),
-    FOREIGN KEY (DEPT_ID) REFERENCES DEPARTMENT(DEPT_ID)
-);
-
-DESC STUDENT_DEPT;
+SELECT * FROM Student
+WHERE marks > 85;
 ```
 
 **Output:**
-<img width="932" height="392" alt="image" src="https://github.com/user-attachments/assets/dee7670f-d1bc-4f71-8a4f-b623e2f9493f" />
+<img width="1027" height="318" alt="image" src="https://github.com/user-attachments/assets/c1efd02b-aa7f-4b1a-bd9a-5b15467af15d" />
 
 **Question 9**
 ```
-CREATE TABLE CUSTOMER (
-    CUSTOMER_ID NUMBER(5) PRIMARY KEY,
-    CUSTOMER_NAME VARCHAR2(30) NOT NULL,
-    CITY VARCHAR2(20) DEFAULT 'Chennai'
+CREATE TABLE CSE_Students (
+    student_id NUMBER,
+    student_name VARCHAR2(30),
+    department VARCHAR2(20),
+    marks NUMBER
 );
+INSERT INTO CSE_Students
+SELECT * FROM Student
+WHERE department = 'CSE';
 
-INSERT INTO CUSTOMER (CUSTOMER_ID, CUSTOMER_NAME)
-VALUES (101, 'Ravi');
-
-SELECT * FROM CUSTOMER;
+COMMIT;
+SELECT * FROM CSE_Students;
 ```
 
 **Output:**
-<img width="992" height="417" alt="image" src="https://github.com/user-attachments/assets/85f267e3-3043-47b4-99c7-ba699d6cf08a" />
+<img width="927" height="376" alt="image" src="https://github.com/user-attachments/assets/070c9ee6-4692-44f5-82ab-973415024654" />
+
 
 **Question 10**
-```
-CREATE TABLE TEMP_STUDENT (
-    ID NUMBER(5),
-    NAME VARCHAR2(30)
-);
+DELETE FROM CSE_Students;
 
-RENAME TEMP_STUDENT TO STUDENT_DETAILS;
-
-DESC STUDENT_DETAILS;
-
-DROP TABLE STUDENT_DETAILS;
-```
+COMMIT;
 
 **Output:**
+<img width="971" height="405" alt="image" src="https://github.com/user-attachments/assets/a2145cfb-c654-4a0d-8eb1-e3fdf913ab02" />
 
-<img width="962" height="392" alt="image" src="https://github.com/user-attachments/assets/acd6528f-8bc8-4937-b1cb-964e194881d9" />
 
 ## RESULT
-Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
+Thus, the SQL queries to implement DML commands have been executed successfully.

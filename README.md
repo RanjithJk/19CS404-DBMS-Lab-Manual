@@ -1,206 +1,275 @@
-# Experiment 5: Subqueries and Views
+# Experiment 6: Joins
 
 ## AIM
-To study and implement subqueries and views.
+To study and implement different types of joins.
 
 ## THEORY
 
-### Subqueries
-A subquery is a query inside another SQL query and is embedded in:
-- WHERE clause
-- HAVING clause
-- FROM clause
+SQL Joins are used to combine records from two or more tables based on a related column.
 
-**Types:**
-- **Single-row subquery**:
-  Sub queries can also return more than one value. Such results should be made use along with the operators in and any.
-- **Multiple-row subquery**:
-  Here more than one subquery is used. These multiple sub queries are combined by means of ‘and’ & ‘or’ keywords.
-- **Correlated subquery**:
-  A subquery is evaluated once for the entire parent statement whereas a correlated Sub query is evaluated once per row processed by the parent statement.
+### 1. INNER JOIN
+Returns records with matching values in both tables.
 
-**Example:**
+**Syntax:**
 ```sql
-SELECT * FROM employees
-WHERE salary > (SELECT AVG(salary) FROM employees);
+SELECT columns
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
 ```
-### Views
-A view is a virtual table based on the result of an SQL SELECT query.
-**Create View:**
+
+### 2. LEFT JOIN
+Returns all records from the left table, and matched records from the right.
+
+**Syntax:**
+
 ```sql
-CREATE VIEW view_name AS
-SELECT column1, column2 FROM table_name WHERE condition;
+SELECT columns
+FROM table1
+LEFT JOIN table2
+ON table1.column = table2.column;
 ```
-**Drop View:**
+### 3. RIGHT JOIN
+Returns all records from the right table, and matched records from the left.
+
+**Syntax:**
+
 ```sql
-DROP VIEW view_name;
+SELECT columns
+FROM table1
+RIGHT JOIN table2
+ON table1.column = table2.column;
+```
+### 4. FULL OUTER JOIN
+Returns all records when there is a match in either left or right table.
+
+**Syntax:**
+
+```sql
+SELECT columns
+FROM table1
+FULL OUTER JOIN table2
+ON table1.column = table2.column;
 ```
 
 **Question 1**
 
-<img width="702" height="447" alt="image" src="https://github.com/user-attachments/assets/67373040-8116-406c-bef8-b02dc100e1fd" />
+
+<img width="1362" height="462" alt="image" src="https://github.com/user-attachments/assets/08544525-bc0b-4698-a772-db9775d47501" />
 
 ```
-SELECT * 
-FROM CUSTOMERS 
-WHERE SALARY > 4500;
+SELECT 
+    p.first_name AS patient_name,
+    t.*
+FROM 
+    patients p
+INNER JOIN 
+    test_results t ON p.patient_id = t.patient_id
+WHERE 
+    t.test_name = 'Blood Pressure';
 ```
 **Output:**
 
-<img width="852" height="285" alt="image" src="https://github.com/user-attachments/assets/0b457ade-f701-4c5e-ab17-81f22d9b7676" />
+
+<img width="1301" height="265" alt="image" src="https://github.com/user-attachments/assets/d4303813-ce72-47a4-b0c1-fe2d5d352e2b" />
 
 
 
 **Question 2**
 
-<img width="736" height="432" alt="image" src="https://github.com/user-attachments/assets/b750a4b8-dfce-455f-80f3-cb4ad45b8e7e" />
+
+<img width="947" height="926" alt="image" src="https://github.com/user-attachments/assets/24595906-6ca6-44ea-ba7d-f4d72967727a" />
 
 ```
-SELECT *
-FROM Employee
-WHERE age < (
-    SELECT AVG(age)
-    FROM Employee
-    WHERE income > 250000
-);
+SELECT 
+    o.ord_no,
+    o.ord_date,
+    o.purch_amt,
+    c.cust_name AS "Customer Name",
+    c.grade,
+    s.name AS "Salesman",
+    s.commission
+FROM orders o
+JOIN customer c
+    ON o.customer_id = c.customer_id
+JOIN salesman s
+    ON o.salesman_id = s.salesman_id;
 ```
-
 **Output:**
 
-<img width="982" height="335" alt="image" src="https://github.com/user-attachments/assets/1de83d20-af08-468d-9b52-dde7a35e8090" />
+
+<img width="1347" height="825" alt="image" src="https://github.com/user-attachments/assets/034e58a5-6bf6-4ce9-84d8-03d05f28a5e4" />
 
 
 **Question 3**
 
-<img width="767" height="476" alt="image" src="https://github.com/user-attachments/assets/83624625-b4a8-4e63-8c68-a6771f95640e" />
+
+<img width="1327" height="277" alt="image" src="https://github.com/user-attachments/assets/30d32a2d-269c-4cca-8849-0f50aa0d9661" />
 
 ```
-SELECT s.salesman_id, s.name
-FROM salesman s
-JOIN customer c ON s.salesman_id = c.salesman_id
-GROUP BY s.salesman_id, s.name
-HAVING COUNT(*) > 1;
+SELECT c.cust_name, s.name
+FROM customer c
+LEFT JOIN salesman s ON c.salesman_id = s.salesman_id
+WHERE c.city = s.city;
 ```
 **Output:**
 
-<img width="492" height="310" alt="image" src="https://github.com/user-attachments/assets/aad810e3-08ae-40ac-a4d8-d227614c464d" />
 
+<img width="607" height="367" alt="image" src="https://github.com/user-attachments/assets/7d4e6320-f0f0-4bfd-9b9d-ee0415c73748" />
 
 
 **Question 4**
 
-<img width="832" height="406" alt="image" src="https://github.com/user-attachments/assets/df38070e-e7c5-48ce-81e4-a4ea5b78b8cc" />
+
+<img width="1347" height="471" alt="image" src="https://github.com/user-attachments/assets/95ce82e0-4d7e-43c0-8d4b-ff55e08f9796" />
 
 ```
-SELECT *
-FROM Employee
-WHERE age < (
-    SELECT AVG(age)
-    FROM Employee
-    WHERE income > 1000000
-);
+SELECT 
+    n.*
+FROM 
+    nurses n
+INNER JOIN 
+    departments d ON n.department_id = d.department_id
+WHERE 
+    d.department_name = 'Pediatrics';
 ```
 **Output:**
 
-<img width="945" height="277" alt="image" src="https://github.com/user-attachments/assets/ae510dc2-d94f-4a3b-a7f7-b17bc54b40e6" />
 
+<img width="1241" height="767" alt="image" src="https://github.com/user-attachments/assets/edc75356-67ce-44c5-a00d-84b546e87b8e" />
 
 **Question 5**
 
-<img width="707" height="487" alt="image" src="https://github.com/user-attachments/assets/ed55c954-e38f-4bdc-8e75-51a9c4ce4644" />
+
+<img width="1097" height="652" alt="image" src="https://github.com/user-attachments/assets/31c29792-29fa-4ab6-adad-14e3f39efba2" />
 
 ```
-SELECT c.customer_id, c.cust_name, c.city, c.grade, c.salesman_id
+SELECT c.cust_name, c.city, c.grade, s.name AS Salesman, s.city
 FROM customer c
-WHERE c.customer_id = (
-    SELECT s.salesman_id - 2001
-    FROM salesman s
-    WHERE s.name = 'Mc Lyon'
-);
+JOIN salesman s
+ON c.salesman_id = s.salesman_id
+ORDER BY c.customer_id ASC;
 ```
 **Output:**
 
-<img width="1106" height="217" alt="image" src="https://github.com/user-attachments/assets/bf31e170-e6b1-441d-aa6e-dc2921dc6b74" />
+
+<img width="1212" height="617" alt="image" src="https://github.com/user-attachments/assets/2a7c6be4-1837-4537-9022-3fa4ae8eb237" />
+
 
 
 **Question 6**
 
-<img width="675" height="347" alt="image" src="https://github.com/user-attachments/assets/76b5cc12-d885-4bda-a148-b246466e3b73" />
+
+<img width="1287" height="640" alt="image" src="https://github.com/user-attachments/assets/37ee3ce2-5472-4997-868b-fe007e92a481" />
 
 ```
-SELECT medication_id, medication_name, dosage
-FROM Medications
-WHERE dosage = (SELECT MAX(dosage) FROM Medications);
+SELECT 
+    c.cust_name AS "Customer Name",
+    c.city AS "city",
+    s.name AS "Salesman",
+    s.commission
+FROM 
+    customer c
+INNER JOIN 
+    salesman s ON c.salesman_id = s.salesman_id
+WHERE 
+    s.commission > 0.12;
 ```
 **Output:**
 
-<img width="642" height="286" alt="image" src="https://github.com/user-attachments/assets/53974260-d09c-4c94-811d-97077d957d45" />
+
+<img width="1037" height="506" alt="image" src="https://github.com/user-attachments/assets/bb38e4f6-143a-4707-86af-a3aea8e70e4d" />
+
 
 
 **Question 7**
 
 
-<img width="937" height="511" alt="image" src="https://github.com/user-attachments/assets/986d3a53-7082-4a5b-8b5d-e16d5e8eb37e" />
+<img width="1357" height="335" alt="image" src="https://github.com/user-attachments/assets/893747ad-318b-4a3f-81bb-301fbcf6126c" />
 
 ```
-SELECT * 
-FROM CUSTOMERS
-WHERE SALARY > 1500;
+SELECT c.cust_name, o.ord_no, o.ord_date, o.purch_amt
+FROM customer AS c
+LEFT JOIN orders AS o
+ON c.customer_id = o.customer_id
+WHERE o.purch_amt > 1000;
 ```
 **Output:**
 
-<img width="1257" height="572" alt="image" src="https://github.com/user-attachments/assets/b0d7e2f4-9f93-4e84-9178-fd89f67c1597" />
+
+<img width="955" height="427" alt="image" src="https://github.com/user-attachments/assets/cc969244-b4fb-4427-bdae-5fac53db59c4" />
+
 
 
 **Question 8**
 
-<img width="777" height="452" alt="image" src="https://github.com/user-attachments/assets/19705da3-5344-4aad-b15f-97dc44dbcf64" />
+
+<img width="927" height="662" alt="image" src="https://github.com/user-attachments/assets/8de0f2a3-517d-4707-b2ce-beb5779b47b0" />
 
 ```
-SELECT *
-FROM CUSTOMERS
-WHERE SALARY < 2500;
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city, 
+    s.name AS "Salesman", 
+    s.commission
+FROM 
+    customer c
+LEFT JOIN 
+    salesman s ON c.salesman_id = s.salesman_id;
 ```
 **Output:**
 
-<img width="995" height="322" alt="image" src="https://github.com/user-attachments/assets/21225ec4-ccf6-4445-9670-ede2bb3fe38e" />
+<img width="967" height="587" alt="image" src="https://github.com/user-attachments/assets/19cf1600-4a6b-4bab-8dec-233ca0c65462" />
 
 
 **Question 9**
 
-<img width="715" height="412" alt="image" src="https://github.com/user-attachments/assets/240076c4-df6d-4e52-b47b-d1632177d217" />
+
+<img width="1370" height="607" alt="image" src="https://github.com/user-attachments/assets/144cab65-af20-4f4d-909e-f60ca49c24bb" />
 
 ```
-SELECT *
-FROM CUSTOMERS
-WHERE SALARY = 1500;
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city AS "city", 
+    s.name AS "Salesman", 
+    s.city AS "city", 
+    s.commission
+FROM 
+    customer c
+JOIN 
+    salesman s ON c.salesman_id = s.salesman_id
+WHERE 
+    c.city <> s.city AND s.commission > 0.12;
 ```
-
 **Output:**
 
 
-<img width="925" height="242" alt="image" src="https://github.com/user-attachments/assets/ab5e9a18-e2bb-46bb-aeae-3c138adcde18" />
+<img width="1092" height="417" alt="image" src="https://github.com/user-attachments/assets/e8f6b6df-84ff-4a1b-b0d8-bdd9b9af9d7f" />
 
 
 **Question 10**
 
 
-<img width="762" height="370" alt="image" src="https://github.com/user-attachments/assets/6f56cf31-a68d-4238-b4a7-d1baf2068268" />
+<img width="1321" height="482" alt="image" src="https://github.com/user-attachments/assets/d685c9ad-bdd5-4f1a-a42c-aafc5cc27351" />
 
 ```
-SELECT name
-FROM customer
-WHERE phone IN (
-    SELECT phone
-    FROM customer
-    GROUP BY phone
-    HAVING COUNT(*) = 1
-);
+SELECT 
+  p.first_name AS patient_name,
+  d.first_name AS doctor_name
+FROM 
+  patients p
+INNER JOIN 
+  doctors d 
+ON 
+  p.doctor_id = d.doctor_id
+WHERE 
+  p.discharge_date IS NULL;
 ```
 **Output:**
 
 
-<img width="482" height="305" alt="image" src="https://github.com/user-attachments/assets/c3cedc0e-7e0c-4d99-a807-f27c5ffecb64" />
+<img width="632" height="337" alt="image" src="https://github.com/user-attachments/assets/da0fd100-81d5-4884-b193-9c4b1e6ac8f9" />
+
 
 ## RESULT
-Thus, the SQL queries to implement subqueries and views have been executed successfully.
+Thus, the SQL queries to implement different types of joins have been executed successfully.

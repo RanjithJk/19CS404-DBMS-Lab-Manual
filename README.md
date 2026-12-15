@@ -1,166 +1,252 @@
-# ER Diagram Workshop – Submission Template
+# Experiment 2: DDL Commands
 
-## Objective
-To understand and apply ER modeling concepts by creating ER diagrams for real-world applications.
+## AIM
+To study and implement DDL commands and different types of constraints.
 
-## Purpose
-Gain hands-on experience in designing ER diagrams that represent database structure including entities, relationships, attributes, and constraints.
+## THEORY
 
----
+### 1. CREATE
+Used to create a new relation (table).
 
-# Scenario A: City Fitness Club Management
+**Syntax:**
+```sql
+CREATE TABLE (
+  field_1 data_type(size),
+  field_2 data_type(size),
+  ...
+);
+```
+### 2. ALTER
+Used to add, modify, drop, or rename fields in an existing relation.
+(a) ADD
+```sql
+ALTER TABLE std ADD (Address CHAR(10));
+```
+(b) MODIFY
+```sql
+ALTER TABLE relation_name MODIFY (field_1 new_data_type(size));
+```
+(c) DROP
+```sql
+ALTER TABLE relation_name DROP COLUMN field_name;
+```
+(d) RENAME
+```sql
+ALTER TABLE relation_name RENAME COLUMN old_field_name TO new_field_name;
+```
+### 3. DROP TABLE
+Used to permanently delete the structure and data of a table.
+```sql
+DROP TABLE relation_name;
+```
+### 4. RENAME
+Used to rename an existing database object.
+```sql
+RENAME TABLE old_relation_name TO new_relation_name;
+```
+### CONSTRAINTS
+Constraints are used to specify rules for the data in a table. If there is any violation between the constraint and the data action, the action is aborted by the constraint. It can be specified when the table is created (using CREATE TABLE) or after it is created (using ALTER TABLE).
+### 1. NOT NULL
+When a column is defined as NOT NULL, it becomes mandatory to enter a value in that column.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  column_name data_type(size) NOT NULL
+);
+```
+### 2. UNIQUE
+Ensures that values in a column are unique.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  column_name data_type(size) UNIQUE
+);
+```
+### 3. CHECK
+Specifies a condition that each row must satisfy.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  column_name data_type(size) CHECK (logical_expression)
+);
+```
+### 4. PRIMARY KEY
+Used to uniquely identify each record in a table.
+Properties:
+Must contain unique values.
+Cannot be null.
+Should contain minimal fields.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  column_name data_type(size) PRIMARY KEY
+);
+```
+### 5. FOREIGN KEY
+Used to reference the primary key of another table.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  column_name data_type(size),
+  FOREIGN KEY (column_name) REFERENCES other_table(column)
+);
+```
+### 6. DEFAULT
+Used to insert a default value into a column if no value is specified.
 
-**Business Context:**  
-FlexiFit Gym wants a database to manage its members, trainers, and fitness programs.
+Syntax:
+```sql
+CREATE TABLE Table_Name (
+  col_name1 data_type,
+  col_name2 data_type,
+  col_name3 data_type DEFAULT 'default_value'
+);
+```
 
-**Requirements:**  
-- Members register with name, membership type, and start date.  
-- Each member can join multiple programs (Yoga, Zumba, Weight Training).  
-- Trainers assigned to programs; a program may have multiple trainers.  
-- Members may book personal training sessions with trainers.  
-- Attendance recorded for each session.  
-- Payments tracked for memberships and sessions.
+**Question 1**
+```
+CREATE TABLE STUDENT (
+    STUDENT_ID NUMBER(5),
+    NAME VARCHAR2(30),
+    DEPARTMENT VARCHAR2(20),
+    MARKS NUMBER(3)
+);
 
-### ER Diagram:
-<img width="1600" height="827" alt="image" src="https://github.com/user-attachments/assets/8906b8d6-0358-47ea-952c-9fd304b55257" />
-<img width="1148" height="1444" alt="neww" src="https://github.com/user-attachments/assets/05770692-b061-43a8-ae18-6c8669a3953d" />
+DESC STUDENT;
+```
+**Output:**
+<img width="973" height="227" alt="image" src="https://github.com/user-attachments/assets/8d5b7209-957a-4a61-8e18-18f8e358f009" />
 
+**Question 2**
+```
+ALTER TABLE STUDENT
+ADD (ADDRESS VARCHAR2(30));
 
+DESC STUDENT;
+```
 
+**Output:**
+<img width="957" height="371" alt="image" src="https://github.com/user-attachments/assets/23e6c2ea-4042-4e9b-9c93-a1cad3c67831" />
 
-### Entities and Attributes
+**Question 3**
+```
+ALTER TABLE STUDENT
+MODIFY (NAME VARCHAR2(50));
 
-| Entity                       | Attributes (PK, FK)                                      | Notes                         |
-|------------------------------|---------------------------------------------------------|-------------------------------|
-| MEMBER                       | MEMBER_ID (PK), MEM_NAME, MEM_ADDRESS, MEM_START_DATE   | Stores member details         |
-| PROGRAMS                     | PROGRAM_ID (PK), PROGRAM_NAME                           | Stores gym program details    |
-| TRAINER                      | TRAINER_ID (PK), TRAINER_NAME, SPECIALIZED, TRAINER_NO  | Stores trainer details        |
-| PERSONAL_TRAINING_SESSIONS   | SESSION_ID (PK), MEMBER_ID (FK), TRAINER_ID (FK), SESSION_DATE | Stores training sessions |
-| ATTENDANCE                   | ATTENDANCE_ID (PK), SESSION_ID (FK), MEMBER_ID (FK)    | Records member attendance    |
-| PAYMENT                      | PAYMENT_ID (PK), MEMBER_ID (FK), AMOUNT, METHOD        | Stores payment details        |
+DESC STUDENT;
+```
+**Output:**
+<img width="987" height="235" alt="image" src="https://github.com/user-attachments/assets/46a5c57b-eae2-4685-abb0-04524f764cb2" />
 
+**Question 4**
+```
+ALTER TABLE STUDENT
+DROP COLUMN ADDRESS;
 
-### Relationships and Constraints
-| Relationship                                  | Cardinality | Participation        | Notes                              |
-|-----------------------------------------------|-------------|----------------------|------------------------------------|
-| MEMBER — HAS — PROGRAMS                       | M:N         | Partial, Partial     | Members join gym programs          |
-| MEMBER — BOOKS — PERSONAL_TRAINING_SESSIONS   | 1:M         | Partial, Total       | Members book training sessions     |
-| PROGRAMS — HAS — TRAINER                      | M:N         | Partial, Partial     | Trainers handle gym programs       |
-| MEMBER — HAS — ATTENDANCE                     | 1:M         | Partial, Total       | Records member attendance          |
-| PERSONAL_TRAINING_SESSIONS — TRACKED — PAYMENT| 1:1         | Partial, Partial     | Tracks training session payments   |
+DESC STUDENT;
+```
 
+**Output:**
+<img width="990" height="378" alt="image" src="https://github.com/user-attachments/assets/94e8a159-1a2c-47fc-8466-254e167c6e22" />
 
-### Assumptions
-1)Each member has a unique member ID, even though it is not shown as an attribute in the diagram.
+**Question 5**
+```
+ALTER TABLE STUDENT
+RENAME COLUMN NAME TO STUDENT_NAME;
 
-2)Each trainer has a unique trainer ID, and each training session records the member, trainer, and session date.
+DESC STUDENT;
+```
 
-3)Each payment stores the amount and payment method and is associated with a member or training session as represented in the diagram.
+**Output:**
+<img width="960" height="205" alt="image" src="https://github.com/user-attachments/assets/d7403efd-37a1-4f69-8a4a-c464e346fb47" />
 
----
+**Question 6**
+```
+CREATE TABLE EMPLOYEE (
+    EMP_ID NUMBER(5) PRIMARY KEY,
+    EMP_NAME VARCHAR2(30) NOT NULL,
+    SALARY NUMBER(8,2)
+);
 
-# Scenario B: City Library Event & Book Lending System
+DESC EMPLOYEE;
+```
 
-**Business Context:**  
-The Central Library wants to manage book lending and cultural events.
+**Output:**
+<img width="972" height="377" alt="image" src="https://github.com/user-attachments/assets/15ed40b5-588f-4fc6-b743-93e768f73d2d" />
 
-**Requirements:**  
-- Members borrow books, with loan and return dates tracked.  
-- Each book has title, author, and category.  
-- Library organizes events; members can register.  
-- Each event has one or more speakers/authors.  
-- Rooms are booked for events and study.  
-- Overdue fines apply for late returns.
+**Question 7**
+```
+CREATE TABLE COURSE (
+    COURSE_ID NUMBER(5) PRIMARY KEY,
+    COURSE_NAME VARCHAR2(30) UNIQUE,
+    DURATION NUMBER(2) CHECK (DURATION > 0)
+);
 
-### ER Diagram:
-<img width="1600" height="822" alt="image" src="https://github.com/user-attachments/assets/bb832b03-2537-4781-b3b8-08f8a2aaf121" />
+DESC COURSE;
+INSERT INTO COURSE VALUES (101, 'Python', 6);
+INSERT INTO COURSE VALUES (102, 'Java', 4);
 
-<img width="1066" height="1582" alt="image" src="https://github.com/user-attachments/assets/e26aba3e-12be-4532-9571-d494b57d36b0" />
+SELECT * FROM COURSE;
+```
 
-
-### Entities and Attributes
-| Entity | Attributes (PK, FK)                                      | Notes                         |
-|--------|-----------------------------------------------------------|-------------------------------|
-| MEMBER | MEMBER_ID (PK), NAME, EMAIL, PHONE                        | Stores member details         |
-| EVENT  | ID (PK), NAME, DEPT                                       | Stores event details          |
-| SPEAKER| SPEAKER_ID (PK), NAME, BIO, CONTACT                       | Stores speaker details        |
-| BOOKS  | BOOK_ID (PK), TITLE, AUTHOR, PUB_YEAR                      | Stores library book details   |
-| ROOM   | ROOM_ID (PK), ROOM_NAME, CAPACITY, TYPE                   | Stores room details           |
-| FINE   | FINE_ID (PK), AMOUNT, FINE_DATE, STATUS                   | Stores fine details           |
-
-### Relationships and Constraints
-| Relationship       | Cardinality | Participation    | Notes                                  |
-|--------------------|-------------|------------------|----------------------------------------|
-| MEMBER — REGISTER — EVENT | M:N   | Partial, Partial | Members can register for multiple events |
-| MEMBER — BORROWS — BOOKS | M:N   | Partial, Partial | Members can borrow multiple books       |
-| EVENT — HAS — SPEAKER    | 1:M   | Partial, Total   | An event can have multiple speakers     |
-| MEMBER — BOOKED IN — ROOM| M:N   | Partial, Partial | Members book rooms for events           |
-| BOOKS — OVERDUE — FINE   | 1:1   | Partial, Partial | An overdue book may generate a fine     |
-
-### Assumptions
- 1)Each member is identified by a unique MEMBER_ID.
- 
- 2)Each event has a unique ID and can have multiple speakers.
- 
- 3)Members can borrow books and register for events.
- 
- 4)Rooms have a name, capacity, and type for booking purposes.
-
----
-
-# Scenario C: Restaurant Table Reservation & Ordering
-
-**Business Context:**  
-A popular restaurant wants to manage reservations, orders, and billing.
-
-**Requirements:**  
-- Customers can reserve tables or walk in.  
-- Each reservation includes date, time, and number of guests.  
-- Customers place food orders linked to reservations.  
-- Each order contains multiple dishes; dishes belong to categories (starter, main, dessert).  
-- Bills generated per reservation, including food and service charges.  
-- Waiters assigned to serve reservations.
-
-### ER Diagram:
-<img width="1600" height="827" alt="image" src="https://github.com/user-attachments/assets/23a59955-019b-4de1-acf9-4579c085190f" />
-<img width="1081" height="1600" alt="image" src="https://github.com/user-attachments/assets/ece15362-a6ed-4dc0-bc8c-8e7f547fa337" />
+**Output:**
+<img width="992" height="352" alt="image" src="https://github.com/user-attachments/assets/e5c950e4-7582-4f7c-863c-ffcad34c88ac" />
 
 
-### Entities and Attributes
-| Entity       | Attributes (PK, FK)                                              | Notes                          |
-|--------------|------------------------------------------------------------------|--------------------------------|
-| CUSTOMER     | CUSTOMER_ID (PK), NAME, PHONE, EMAIL                             | Stores customer details        |
-| RESERVATION  | RESERVATION_ID (PK), CUSTOMER_ID (FK), DATE, TIME, NUM_GUESTS    | Stores reservation details     |
-| ORDER        | ORDER_ID (PK), RESERVATION_ID (FK), ORDER_DATE, STATUS           | Stores order details           |
-| ORDER_ITEM   | ORDER_ITEM_ID (PK), ORDER_ID (FK), QUANTITY, PRICE               | Stores ordered item details    |
-| BILL         | BILL_ID (PK), RESERVATION_ID (FK), TOTAL_AMOUNT, PAYMENT_METHOD, BILL_DATE | Stores billing details |
-| WAITERS      | WAITER_ID (PK), NAME, PHONE                                      | Stores waiter details          |
+**Question 8**
+```
+CREATE TABLE DEPARTMENT (
+    DEPT_ID NUMBER(3) PRIMARY KEY,
+    DEPT_NAME VARCHAR2(30)
+);
 
+CREATE TABLE STUDENT_DEPT (
+    STUDENT_ID NUMBER(5) PRIMARY KEY,
+    STUDENT_NAME VARCHAR2(30),
+    DEPT_ID NUMBER(3),
+    FOREIGN KEY (DEPT_ID) REFERENCES DEPARTMENT(DEPT_ID)
+);
 
-### Relationships and Constraints
+DESC STUDENT_DEPT;
+```
 
-| Relationship                  | Cardinality | Participation    | Notes                                  |
-|-------------------------------|-------------|------------------|----------------------------------------|
-| CUSTOMER — MAKES — RESERVATION| 1:M         | Partial, Total   | A customer can make multiple reservations |
-| RESERVATION — PLACES — ORDER  | 1:M         | Partial, Total   | A reservation can have multiple orders |
-| ORDER — CONTAINS — ORDER_ITEM | 1:M         | Partial, Total   | An order contains multiple order items |
-| RESERVATION — HAS — BILL      | 1:1         | Partial, Total   | Each reservation has a bill            |
-| WAITERS — SERVERS — RESERVATION| M:N        | Partial, Partial | Waiters serve reservations             |
-| ORDER — CONNECTED TO — BILL   | M:1         | Partial, Partial | Orders are included in a bill          |
+**Output:**
+<img width="932" height="392" alt="image" src="https://github.com/user-attachments/assets/dee7670f-d1bc-4f71-8a4f-b623e2f9493f" />
 
-### Assumptions
-  1)Each customer has a unique CUSTOMER_ID.
-  
-  2)Each reservation has a unique RESERVATION_ID and belongs to one customer.
-  
-  3)A reservation can contain multiple orders, and each order contains multiple order items.
-  
-  4)Each order item records its quantity and price.
+**Question 9**
+```
+CREATE TABLE CUSTOMER (
+    CUSTOMER_ID NUMBER(5) PRIMARY KEY,
+    CUSTOMER_NAME VARCHAR2(30) NOT NULL,
+    CITY VARCHAR2(20) DEFAULT 'Chennai'
+);
 
-## Instructions for Students
+INSERT INTO CUSTOMER (CUSTOMER_ID, CUSTOMER_NAME)
+VALUES (101, 'Ravi');
 
-1. Complete **all three scenarios** (A, B, C).  
-2. Identify entities, relationships, and attributes for each.  
-3. Draw ER diagrams using **draw.io / diagrams.net** or hand-drawn & scanned.  
-4. Fill in all tables and assumptions for each scenario.  
-5. Export the completed Markdown (with diagrams) as **a single PDF**
+SELECT * FROM CUSTOMER;
+```
+
+**Output:**
+<img width="992" height="417" alt="image" src="https://github.com/user-attachments/assets/85f267e3-3043-47b4-99c7-ba699d6cf08a" />
+
+**Question 10**
+```
+CREATE TABLE TEMP_STUDENT (
+    ID NUMBER(5),
+    NAME VARCHAR2(30)
+);
+
+RENAME TEMP_STUDENT TO STUDENT_DETAILS;
+
+DESC STUDENT_DETAILS;
+
+DROP TABLE STUDENT_DETAILS;
+```
+
+**Output:**
+
+<img width="962" height="392" alt="image" src="https://github.com/user-attachments/assets/acd6528f-8bc8-4937-b1cb-964e194881d9" />
+
+## RESULT
+Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
